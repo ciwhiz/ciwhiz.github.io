@@ -1,18 +1,344 @@
----
-layout: default
----
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ciwhiz — 개발자 홈 &amp; 프로젝트</title>
+    <meta
+      name="description"
+      content="ciwhiz의 공식 개발자 웹사이트입니다. 모바일 앱, 웹 도구 및 소프트웨어 프로젝트를 소개합니다."
+    />
+    <meta name="author" content="ciwhiz" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ciwhiz.github.io/" />
+    <meta property="og:title" content="ciwhiz — Developer Home & Projects" />
+    <meta
+      property="og:description"
+      content="Official developer website of ciwhiz. Mobile apps, web tools, and software projects."
+    />
+    <link rel="canonical" href="https://ciwhiz.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-<div class="posts">
-  {% for post in site.posts %}
-    <article class="post">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
 
-      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("ciwhiz_theme");
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
 
-      <div class="entry">
-        {{ post.excerpt }}
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body id="top" data-page="home">
+    <a class="skip-link" href="#main" data-i18n="skipToContent">본문으로 바로가기</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="ciwhiz Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M15.5 7.5A6.2 6.2 0 1 0 15.5 16.5" />
+              <circle cx="17.8" cy="12" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span>ciwhiz</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="#about" data-i18n="nav.about">소개</a>
+          <a class="nav-link" href="#projects" data-i18n="nav.projects">앱 &amp; 프로젝트</a>
+          <a class="nav-link" href="#contact" data-i18n="nav.contact">문의</a>
+        </nav>
+
+        <div class="header-controls">
+          <button
+            id="lang-toggle"
+            class="control-btn"
+            type="button"
+            data-i18n-aria="nav.toggleLang"
+            aria-label="영어로 전환"
+          >
+            EN
+          </button>
+
+          <button
+            id="theme-toggle"
+            class="control-btn icon-btn"
+            type="button"
+            data-i18n-aria="nav.toggleTheme"
+            aria-label="테마 전환"
+            aria-pressed="false"
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <button
+            id="menu-toggle"
+            class="control-btn icon-btn menu-toggle"
+            type="button"
+            aria-controls="mobile-nav"
+            aria-expanded="false"
+            data-i18n-aria="nav.toggleMenu"
+            aria-label="메뉴 열기"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
       </div>
+    </header>
 
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
-</div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a class="nav-link" href="#about" data-i18n="nav.about">소개</a>
+      <a class="nav-link" href="#projects" data-i18n="nav.projects">앱 &amp; 프로젝트</a>
+      <a class="nav-link" href="#contact" data-i18n="nav.contact">문의</a>
+    </nav>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.status">Independent Developer · Software &amp; Apps</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span data-i18n="hero.titleLead">일상을 편리하게 만드는</span><br />
+              <span class="accent-text" data-i18n="hero.titleAccent">앱과 소프트웨어</span><span data-i18n="hero.titleTail">를 만듭니다.</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              안녕하세요, ciwhiz입니다. 모바일 애플리케이션부터 실용적인 웹 도구까지, 깔끔한 설계와 안정적인 사용자 경험에 집중해 직접 만들고 운영합니다.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">
+                <span data-i18n="hero.primaryCta">프로젝트 보기</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/ciwhiz" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.35 9.35 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z" />
+                </svg>
+                <span data-i18n="hero.secondaryCta">GitHub 방문</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="identity-card" aria-label="Developer profile summary">
+            <div class="identity-header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="identity-domain">ciwhiz.github.io</span>
+            </div>
+
+            <div class="identity-body">
+              <div class="code-line"><span class="code-punct">{</span></div>
+              <div class="code-line">
+                <span>&nbsp;&nbsp;<span class="code-key">"developer"</span><span class="code-punct">:</span> <span class="code-str">"ciwhiz"</span><span class="code-punct">,</span></span>
+              </div>
+              <div class="code-line">
+                <span>&nbsp;&nbsp;<span class="code-key">"focus"</span><span class="code-punct">:</span> <span class="code-punct">[</span><span class="code-str">"Mobile Apps"</span><span class="code-punct">,</span> <span class="code-str">"Web"</span><span class="code-punct">],</span></span>
+              </div>
+              <div class="code-line">
+                <span>&nbsp;&nbsp;<span class="code-key">"website"</span><span class="code-punct">:</span> <span class="code-str">"https://ciwhiz.github.io"</span><span class="code-punct">,</span></span>
+              </div>
+              <div class="code-line">
+                <span>&nbsp;&nbsp;<span class="code-key">"github"</span><span class="code-punct">:</span> <span class="code-str">"github.com/ciwhiz"</span></span>
+              </div>
+              <div class="code-line"><span class="code-punct">}</span></div>
+            </div>
+
+            <div class="identity-footer">
+              <span data-i18n="hero.cardFooter">공식 개발자 웹사이트</span>
+              <button id="copy-url-btn" class="copy-mini" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-i18n="hero.copyUrl">주소 복사</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Focus / About -->
+      <section id="about" class="section reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker" data-i18n="focus.kicker">What I Build</span>
+              <h2 class="section-title" data-i18n="focus.title">주요 개발 분야</h2>
+              <p class="section-desc" data-i18n="focus.desc">
+                복잡한 문제를 단순하고 직관적인 제품으로 풀어내는 데 집중합니다.
+              </p>
+            </div>
+          </div>
+
+          <div id="focus-grid" class="focus-grid"></div>
+        </div>
+      </section>
+
+      <!-- Apps & Projects -->
+      <section id="projects" class="section reveal">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker" data-i18n="projects.kicker">Apps &amp; Projects</span>
+              <h2 class="section-title" data-i18n="projects.title">프로젝트 쇼케이스</h2>
+              <p class="section-desc" data-i18n="projects.desc">
+                직접 개발하고 운영 중인 앱과 오픈소스 프로젝트입니다. 새 프로젝트가 공개될 때마다 이곳에 업데이트됩니다.
+              </p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Project category filter">
+              <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="projects.filters.all">전체</button>
+              <button class="filter-btn" type="button" data-filter="app" aria-pressed="false" data-i18n="projects.filters.app">모바일 앱</button>
+              <button class="filter-btn" type="button" data-filter="web" aria-pressed="false" data-i18n="projects.filters.web">웹 &amp; 도구</button>
+            </div>
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- Contact & Support -->
+      <section id="contact" class="section reveal">
+        <div class="container">
+          <div class="contact-panel">
+            <div>
+              <span class="section-kicker" data-i18n="contact.kicker">Support &amp; Contact</span>
+              <h2 class="section-title" data-i18n="contact.title">문의 및 앱 지원</h2>
+              <p class="section-desc" data-i18n="contact.desc">
+                출시된 앱 사용 중 문의, 버그 제보, 협업 제안이 있다면 언제든 편하게 연락해 주세요.
+              </p>
+            </div>
+
+            <div class="contact-actions">
+              <button id="copy-email-btn" class="contact-link-card" type="button">
+                <span class="contact-link-left">
+                  <span class="contact-link-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="contact-link-label" data-i18n="contact.emailLabel">이메일 (클릭하여 복사)</span>
+                    <span class="contact-link-value">ciwhiz@gmail.com</span>
+                  </span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              </button>
+
+              <a class="contact-link-card" href="https://github.com/ciwhiz" target="_blank" rel="noopener noreferrer">
+                <span class="contact-link-left">
+                  <span class="contact-link-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.35 9.35 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z" />
+                    </svg>
+                  </span>
+                  <span>
+                    <span class="contact-link-label" data-i18n="contact.githubLabel">GitHub 프로필</span>
+                    <span class="contact-link-value">github.com/ciwhiz</span>
+                  </span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M8 7h9v9" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span data-i18n="footer.copyright">© 2026 ciwhiz. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="https://github.com/ciwhiz" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:ciwhiz@gmail.com">Email</a>
+          <a href="#top" data-i18n="footer.top">맨 위로</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./assets/js/site-data.js"></script>
+    <script src="./assets/js/main.js"></script>
+  </body>
+</html>
